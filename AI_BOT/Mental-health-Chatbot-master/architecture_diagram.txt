@@ -1,0 +1,40 @@
+Mental Health Therapist Chatbot - Architecture Diagram
+
+Mermaid Diagram Syntax (can be converted to visual diagram in tools that support Mermaid):
+
+```mermaid
+graph TD
+    User[User]
+    Frontend[Frontend: Web UI (HTML, CSS, JS)]
+    VoiceInput[Voice Input (Web Speech API)]
+    Backend[Backend: Flask Server (Python)]
+    Preprocessing[NLP Preprocessing (NLTK, SpaCy)]
+    MLModel[Keras Model (Intent Classification)]
+    DataFiles[intents.json, texts.pkl, labels.pkl]
+    ResponseSelection[Response Selection Logic]
+
+    User -->|Text Input| Frontend
+    User -->|Voice Input| VoiceInput
+    VoiceInput --> Frontend
+    Frontend -->|AJAX Request| Backend
+    Backend --> Preprocessing
+    Preprocessing --> MLModel
+    MLModel --> ResponseSelection
+    ResponseSelection --> DataFiles
+    ResponseSelection --> Backend
+    Backend -->|AJAX Response| Frontend
+    Frontend -->|Display Response| User
+
+Description:
+- The user interacts with the chatbot via the frontend web UI, either by typing text or using voice input.
+- Voice input is converted to text using the Web Speech API and sent to the frontend.
+- The frontend sends user messages to the backend Flask server via AJAX.
+- The backend preprocesses the input text using NLP libraries (NLTK, SpaCy).
+- The preprocessed text is fed into the Keras deep learning model to classify the user's intent.
+- Based on the predicted intent, the response selection logic picks an appropriate response from the intents.json data.
+- The backend sends the selected response back to the frontend.
+- The frontend displays the chatbot's response to the user in real-time.
+
+This modular architecture enables a responsive and intelligent mental health chatbot.
+
+---
